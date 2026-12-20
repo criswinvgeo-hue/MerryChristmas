@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Merry Christmas Animation</title>
+    <!-- Load Tailwind CSS for sleek, responsive UI controls -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load festive Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Ensure full-viewport layout without unwanted scrollbars */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050b1a;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+
+        /* Responsive full-screen canvas */
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Glowing calligraphic festive greeting */
+        .festive-title {
+            font-family: 'Great Vibes', cursive;
+            text-shadow:
+                0 0 12px rgba(255, 215, 0, 0.85),
+                0 0 28px rgba(255, 100, 100, 0.55),
+                0 4px 10px rgba(0, 0, 0, 0.8);
+            animation: titleFloat 4s ease-in-out infinite;
+        }
+
+
+        .criswin-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.1;
+            margin-top: 0.15rem;
+            color: #fff1b8;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.95),
+                         0 0 20px rgba(255, 160, 50, 0.75),
+                         0 3px 8px rgba(0, 0, 0, 0.8);
+            animation: titleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+    </style>
+</head>
+
+<body class="relative w-full h-full">
+
+    <!-- Main Animation Canvas -->
+    <canvas id="christmasCanvas"></canvas>
+
+    <!-- Floating Header & Merry Christmas Greeting -->
+    <header
+        class="pointer-events-none absolute top-4 sm:top-7 left-0 right-0 flex flex-col items-center justify-center px-4 text-center z-10">
+        <h1 class="festive-title text-5xl sm:text-7xl md:text-8xl text-amber-200 tracking-wide">
+            Merry Christmas!
+        </h1>
+        <p class="criswin-signature" aria-label="From Criswin">✦ 𝓕𝓻𝓸𝓶 𝓒𝓻𝓲𝓼𝔀𝓲𝓷 ✦</p>
+        <p class="mt-1 text-xs sm:text-sm text-sky-200/80 font-medium tracking-widest uppercase">
+            Click anywhere in the sky for magic sparkles
+        </p>
+    </header>
+
+    <!-- Interactive Control Bar & Bottom Social / Contact Links -->
+    <div
+        class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[94%] max-w-2xl flex flex-col items-center gap-2.5">
+        <nav aria-label="Animation Controls" class="w-full flex justify-center">
+            <div
+                class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-2xl bg-slate-900/75 backdrop-blur-md border border-white/15 px-3 py-2 sm:px-5 sm:py-2.5 shadow-2xl">
+
+                <!-- Toggle Snow Intensity -->
+                <button id="btnSnow" type="button"
+                    class="flex items-center gap-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 active:scale-95 text-sky-100 border border-sky-400/30 px-3 py-2 text-xs sm:text-sm font-medium transition cursor-pointer">
+                    <span>❄️</span>
+                    <span id="snowLabel">Snow: Gentle</span>
+                </button>
+
+                <!-- Toggle Tree Lights Twinkle -->
+                <button id="btnLights" type="button"
+                    class="flex items-center gap-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 active:scale-95 text-amber-100 border border-amber-400/30 px-3 py-2 text-xs sm:text-sm font-medium transition cursor-pointer">
+                    <span>✨</span>
+                    <span id="lightsLabel">Lights: Twinkle</span>
+                </button>
+
+                <!-- Trigger Santa's Sleigh Flyby -->
+                <button id="btnSleigh" type="button"
+                    class="flex items-center gap-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-500 active:scale-95 text-white border border-rose-300/40 px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-lg shadow-rose-950/50 transition cursor-pointer">
+                    <span>🎅</span>
+                    <span>Launch Santa's Sleigh</span>
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- Social & Contact Symbol Links (replace placeholder URLs with your own) -->
+        <footer aria-label="Social and Contact Links">
+            <div
+                class="flex items-center justify-center gap-2.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-white/15 px-3.5 py-1.5 shadow-xl">
+                <!-- GitHub -->
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    title="GitHub"
+                    class="flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:text-white hover:bg-white/15 active:scale-95 transition">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/your-username" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" title="Instagram"
+                    class="flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:text-pink-400 hover:bg-pink-500/15 active:scale-95 transition">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn" title="LinkedIn"
+                    class="flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:text-sky-400 hover:bg-sky-500/15 active:scale-95 transition">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+
+                <span class="h-5 w-px bg-white/15" aria-hidden="true"></span>
+
+                <!-- Contact Page -->
+                <a href="contact.html" aria-label="Contact Page" title="Contact"
+                    class="flex h-9 w-9 items-center justify-center rounded-full text-slate-200 hover:text-amber-300 hover:bg-amber-500/15 active:scale-95 transition">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * Magical Merry Christmas HTML5 Canvas Scene
+         * Features:
+         * - Starry twilight sky with glowing moon & aurora waves
+         * - Rolling snowy hills & distant pine silhouettes
+         * - Glowing decorated Christmas tree with golden star & twinkling lights
+         * - Wrapped gift boxes with ribbons under the tree
+         * - Cheerful snowman with top hat, scarf, carrot nose & waving twig arms
+         * - Standing reindeer by the tree with glowing red nose & blinking eyes
+         * - Santa's sleigh pulled by flying reindeer with magic stardust trail
+         * - Interactive snow intensity, lights modes, sleigh trigger, and click sparkles
+         */
+        window.addEventListener('load', () => {
+            const canvas = document.getElementById('christmasCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Control Buttons & Labels
+            const btnSnow = document.getElementById('btnSnow');
+            const snowLabel = document.getElementById('snowLabel');
+            const btnLights = document.getElementById('btnLights');
+            const lightsLabel = document.getElementById('lightsLabel');
+            const btnSleigh = document.getElementById('btnSleigh');
+
+            // Scene State
+            const state = {
+                width: 0,
+                height: 0,
+                dpr: Math.min(window.devicePixelRatio || 1, 2),
+                time: 0,
+                snowMode: 1, // 0: Off, 1: Gentle, 2: Blizzard
+                snowModes: ['Off', 'Gentle', 'Blizzard'],
+                lightsMode: 1, // 0: Steady, 1: Twinkle, 2: Party Wave
+                lightsModes: ['Steady', 'Twinkle', 'Rainbow Wave'],
+                stars: [],
+                snowflakes: [],
+                sparkles: [],
+                sleigh: {
+                    active: true,
+                    x: -350,
+                    yRatio: 0.24,
+                    speed: 145
+                }
+            };
+
+            // Tree ornament color palette
+            const ornamentColors = [
+                '#ff3b5c', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585', '#ff9f1c'
+            ];
+
+            /**
+             * Resize canvas cleanly while preserving crisp HiDPI rendering
+             */
+            function resizeCanvas() {
+                state.width = window.innerWidth;
+                state.height = window.innerHeight;
+                state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = Math.floor(state.width * state.dpr);
+                canvas.height = Math.floor(state.height * state.dpr);
+                ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+                initStars();
+                syncSnowCount();
+            }
+
+            /**
+             * Populate background stars across upper sky
+             */
+            function initStars() {
+                const count = Math.floor((state.width * state.height) / 6500);
+                state.stars = [];
+                for (let i = 0; i < count; i++) {
+                    state.stars.push({
+                        x: Math.random() * state.width,
+                        y: Math.random() * (state.height * 0.68),
+                        radius: Math.random() * 1.7 + 0.4,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 2 + 1
+                    });
+                }
+            }
+
+            /**
+             * Adjust snowflake particle pool based on selected intensity
+             */
+            function syncSnowCount() {
+                const targetCounts = [0, 130, 360];
+                const target = targetCounts[state.snowMode];
+
+                while (state.snowflakes.length < target) {
+                    state.snowflakes.push(createSnowflake(true));
+                }
+                if (state.snowflakes.length > target) {
+                    state.snowflakes.length = target;
+                }
+            }
+
+            /**
+             * Create an individual snowflake particle
+             */
+            function createSnowflake(randomY = false) {
+                const isBlizzard = state.snowMode === 2;
+                return {
+                    x: Math.random() * state.width,
+                    y: randomY ? Math.random() * state.height : -10,
+                    radius: Math.random() * 3.2 + 1.2,
+                    speedY: (Math.random() * 45 + 30) * (isBlizzard ? 1.8 : 1),
+                    drift: (Math.random() - 0.5) * 35,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.65 + 0.35
+                };
+            }
+
+            /**
+             * Spawn magic sparkles at coordinates (used by sleigh trail & user clicks)
+             */
+            function spawnSparkles(x, y, count = 12, spread = 24) {
+                const colors = ['#fff3b0', '#ffd166', '#ff758f', '#90e0ef', '#ffffff'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * spread + 8;
+                    state.sparkles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 3 + 1.5,
+                        life: 1.0,
+                        decay: Math.random() * 0.9 + 0.6,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            // =========================================================================
+            // DRAWING FUNCTIONS
+            // =========================================================================
+
+            /**
+             * Draw night sky gradient, aurora borealis ribbons, twinkling stars, and moon
+             */
+            function drawSkyAndMoon(t) {
+                const { width: w, height: h } = state;
+
+                // Deep winter midnight gradient
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.82);
+                skyGrad.addColorStop(0, '#040918');
+                skyGrad.addColorStop(0.45, '#0b1d3a');
+                skyGrad.addColorStop(0.85, '#16355c');
+                skyGrad.addColorStop(1, '#234c78');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Subtle Northern Lights (Aurora) ribbon
+                ctx.save();
+                ctx.globalAlpha = 0.22;
+                const auroraGrad = ctx.createLinearGradient(0, h * 0.08, 0, h * 0.42);
+                auroraGrad.addColorStop(0, 'rgba(16, 185, 129, 0)');
+                auroraGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.7)');
+                auroraGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                ctx.fillStyle = auroraGrad;
+
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.35);
+                for (let x = 0; x <= w; x += 40) {
+                    const y = h * 0.22 + Math.sin(x * 0.004 + t * 0.7) * 28 + Math.cos(x * 0.009 - t * 0.5) * 18;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(w, h * 0.45);
+                ctx.lineTo(0, h * 0.45);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Twinkling Stars
+                for (const s of state.stars) {
+                    const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                    ctx.fillStyle = `rgba(255, 252, 230, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Glowing Crescent / Full Winter Moon
+                const moonX = w * 0.82;
+                const moonY = h * 0.17;
+                const moonR = Math.min(w, h) * 0.055;
+
+                const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * 3.5);
+                moonGlow.addColorStop(0, 'rgba(255, 250, 210, 0.45)');
+                moonGlow.addColorStop(0.5, 'rgba(255, 244, 180, 0.12)');
+                moonGlow.addColorStop(1, 'rgba(255, 244, 180, 0)');
+                ctx.fillStyle = moonGlow;
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR * 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fff9d6';
+                ctx.beginPath();
+                ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            /**
+             * Draw rolling snowy hills and distant background pine trees
+             */
+            function drawSnowLandscape() {
+                const { width: w, height: h } = state;
+                const horizonY = h * 0.75;
+
+                // Distant hill
+                ctx.fillStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                ctx.lineTo(0, horizonY);
+                ctx.quadraticCurveTo(w * 0.28, horizonY - h * 0.07, w * 0.58, horizonY + h * 0.01);
+                ctx.quadraticCurveTo(w * 0.82, horizonY + h * 0.06, w, horizonY - h * 0.03);
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+
+                // Distant silhouette pine trees along ridge
+                ctx.fillStyle = '#1e3a5f';
+                const treeCount = Math.max(8, Math.floor(w / 95));
+                for (let i = 0; i < treeCount; i++) {
+                    const tx = (i + 0.4) * (w / treeCount);
+                    const ty = horizonY - Math.sin((tx / w) * Math.PI) * (h * 0.025) + 4;
+                    const th = 26 + (i % 3) * 11;
+                    drawMiniPine(tx, ty, th);
+                }
+
+                // Foreground snowbank
+                const fgGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+                fgGrad.addColorStop(0, '#f8fafc');
+                fgGrad.addColorStop(0.5, '#e2e8f0');
+                fgGrad.addColorStop(1, '#cbd5e1');
+                ctx.fillStyle = fgGrad;
+
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                ctx.lineTo(0, horizonY + h * 0.04);
+                ctx.quadraticCurveTo(w * 0.35, horizonY + h * 0.09, w * 0.68, horizonY + h * 0.02);
+                ctx.quadraticCurveTo(w * 0.88, horizonY - h * 0.01, w, horizonY + h * 0.03);
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            /**
+             * Helper to draw distant background pine silhouette
+             */
+            function drawMiniPine(x, baseY, height) {
+                const w = height * 0.55;
+                for (let tier = 0; tier < 3; tier++) {
+                    const topY = baseY - height + tier * (height * 0.24);
+                    const botY = topY + height * 0.46;
+                    const halfW = w * (0.45 + tier * 0.28);
+                    ctx.beginPath();
+                    ctx.moveTo(x, topY);
+                    ctx.lineTo(x - halfW, botY);
+                    ctx.lineTo(x + halfW, botY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+
+            /**
+             * Draw Santa's Sleigh & Reindeer flying across the night sky
+             */
+            function drawSantaSleigh(t) {
+                const s = state.sleigh;
+                if (!s.active) return;
+
+                const bobY = Math.sin(t * 3.5) * 10;
+                const x = s.x;
+                const y = state.height * s.yRatio + bobY;
+                const scale = Math.max(0.65, Math.min(1.1, state.width / 1100));
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale, scale);
+
+                // Golden reins connecting sleigh to reindeer
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(35, -8);
+                ctx.lineTo(135, -14);
+                ctx.moveTo(35, -4);
+                ctx.lineTo(205, -16);
+                ctx.stroke();
+
+                // --- Two Flying Reindeer Pulling Sleigh ---
+                for (let i = 0; i < 2; i++) {
+                    const rx = 115 + i * 72;
+                    const ry = -12 + Math.sin(t * 5 + i) * 4;
+                    const isRudolph = i === 1;
+
+                    ctx.save();
+                    ctx.translate(rx, ry);
+
+                    // Galloping legs
+                    const legSwing = Math.sin(t * 9 + i) * 0.45;
+                    ctx.strokeStyle = '#78350f';
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+                    // Back leg
+                    ctx.beginPath();
+                    ctx.moveTo(-10, 6);
+                    ctx.lineTo(-16 - Math.sin(legSwing) * 8, 18);
+                    ctx.stroke();
+                    // Front leg
+                    ctx.beginPath();
+                    ctx.moveTo(10, 6);
+                    ctx.lineTo(18 + Math.sin(legSwing) * 8, 16);
+                    ctx.stroke();
+
+                    // Reindeer torso
+                    ctx.fillStyle = '#92400e';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 2, 16, 8, -0.1, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Neck & head
+                    ctx.beginPath();
+                    ctx.ellipse(15, -8, 6, 8, 0.35, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Antlers
+                    ctx.strokeStyle = '#fde68a';
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(14, -14);
+                    ctx.lineTo(11, -24);
+                    ctx.moveTo(12, -19);
+                    ctx.lineTo(17, -22);
+                    ctx.stroke();
+
+                    // Rudolph's glowing red nose!
+                    if (isRudolph) {
+                        const noseGlow = ctx.createRadialGradient(22, -9, 1, 22, -9, 12);
+                        noseGlow.addColorStop(0, 'rgba(255, 50, 50, 1)');
+                        noseGlow.addColorStop(1, 'rgba(255, 50, 50, 0)');
+                        ctx.fillStyle = noseGlow;
+                        ctx.beginPath();
+                        ctx.arc(22, -9, 12, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#ef4444';
+                        ctx.beginPath();
+                        ctx.arc(21, -9, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                }
+
+                // --- Santa's Sleigh ---
+                // Golden runners
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(-45, 16);
+                ctx.lineTo(42, 16);
+                ctx.quadraticCurveTo(56, 16, 54, 4);
+                ctx.stroke();
+
+                // Sleigh struts
+                ctx.beginPath();
+                ctx.moveTo(-25, 16);
+                ctx.lineTo(-25, 6);
+                ctx.moveTo(20, 16);
+                ctx.lineTo(20, 6);
+                ctx.stroke();
+
+                // Gift sack in back of sleigh
+                ctx.fillStyle = '#b45309';
+                ctx.beginPath();
+                ctx.arc(-24, -6, 15, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Santa Claus sitting in sleigh
+                // Red coat body
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.arc(2, -7, 13, 0, Math.PI * 2);
+                ctx.fill();
+                // Santa head
+                ctx.fillStyle = '#fed7aa';
+                ctx.beginPath();
+                ctx.arc(4, -22, 7, 0, Math.PI * 2);
+                ctx.fill();
+                // Fluffy white beard
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(7, -19, 6.5, 0, Math.PI);
+                ctx.fill();
+                // Santa hat
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.moveTo(-3, -26);
+                ctx.lineTo(11, -26);
+                ctx.lineTo(1, -37);
+                ctx.closePath();
+                ctx.fill();
+                // Hat pom-pom & trim
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(0, -37, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillRect(-4, -28, 16, 3.5);
+
+                // Red Sleigh Body
+                const sleighGrad = ctx.createLinearGradient(0, -14, 0, 12);
+                sleighGrad.addColorStop(0, '#ef4444');
+                sleighGrad.addColorStop(1, '#991b1b');
+                ctx.fillStyle = sleighGrad;
+                ctx.beginPath();
+                ctx.moveTo(-42, -12);
+                ctx.quadraticCurveTo(-20, -4, 15, -6);
+                ctx.quadraticCurveTo(34, -18, 44, -10);
+                ctx.quadraticCurveTo(42, 10, 22, 10);
+                ctx.lineTo(-32, 10);
+                ctx.quadraticCurveTo(-45, 6, -42, -12);
+                ctx.closePath();
+                ctx.fill();
+
+                // Gold trim on sleigh
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            /**
+             * Draw the grand decorated Christmas Tree with glowing star & lights
+             */
+            function drawChristmasTree(cx, baseY, treeHeight, t) {
+                const treeWidth = treeHeight * 0.66;
+
+                // Ground shadow
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+                ctx.beginPath();
+                ctx.ellipse(cx, baseY + 6, treeWidth * 0.56, 14, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Wooden Trunk
+                const trunkW = treeWidth * 0.16;
+                const trunkH = treeHeight * 0.14;
+                ctx.fillStyle = '#5c3317';
+                ctx.fillRect(cx - trunkW / 2, baseY - trunkH + 4, trunkW, trunkH);
+
+                // 4 Layered Evergreen Tiers
+                const tiers = 4;
+                const foliageHeight = treeHeight * 0.86;
+                const foliageBottom = baseY - trunkH * 0.7;
+
+                for (let i = 0; i < tiers; i++) {
+                    const progress = i / tiers;
+                    const tierBottomY = foliageBottom - progress * (foliageHeight * 0.68);
+                    const tierTopY = tierBottomY - foliageHeight * 0.42;
+                    const halfSpan = (treeWidth * 0.52) * (1 - progress * 0.22);
+
+                    const tierGrad = ctx.createLinearGradient(cx, tierTopY, cx, tierBottomY);
+                    tierGrad.addColorStop(0, '#15803d');
+                    tierGrad.addColorStop(0.6, '#166534');
+                    tierGrad.addColorStop(1, '#052e16');
+
+                    ctx.fillStyle = tierGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, tierTopY);
+                    ctx.quadraticCurveTo(cx - halfSpan * 0.45, (tierTopY + tierBottomY) * 0.55, cx - halfSpan, tierBottomY);
+                    // Scalloped snowy bough edge
+                    const scallops = 5;
+                    for (let s = 0; s < scallops; s++) {
+                        const sx1 = -halfSpan + (s / scallops) * (halfSpan * 2);
+                        const sx2 = -halfSpan + ((s + 1) / scallops) * (halfSpan * 2);
+                        const midX = (sx1 + sx2) / 2;
+                        ctx.quadraticCurveTo(cx + midX, tierBottomY + 8, cx + sx2, tierBottomY);
+                    }
+                    ctx.quadraticCurveTo(cx + halfSpan * 0.45, (tierTopY + tierBottomY) * 0.55, cx, tierTopY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Golden Garland Swags
+                ctx.save();
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.65)';
+                ctx.lineWidth = 2.5;
+                ctx.setLineDash([4, 4]);
+                for (let g = 0; g < 3; g++) {
+                    const gy = foliageBottom - (g + 0.55) * (foliageHeight * 0.25);
+                    const gw = (treeWidth * 0.42) * (1 - g * 0.24);
+                    ctx.beginPath();
+                    ctx.moveTo(cx - gw, gy - 8);
+                    ctx.quadraticCurveTo(cx, gy + 16, cx + gw, gy - 4);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // Twinkling Ornaments & Fairy Lights
+                const rows = 6;
+                let bulbIndex = 0;
+                for (let r = 0; r < rows; r++) {
+                    const rowRatio = (r + 0.7) / (rows + 0.5);
+                    const ly = foliageBottom - rowRatio * (foliageHeight * 0.85);
+                    const maxHalfW = (treeWidth * 0.42) * (1 - rowRatio * 0.84);
+                    const bulbsInRow = Math.max(2, Math.round((1 - rowRatio * 0.7) * 7));
+
+                    for (let b = 0; b < bulbsInRow; b++) {
+                        const bxOffset = bulbsInRow === 1 ? 0 : ((b / (bulbsInRow - 1)) * 2 - 1) * maxHalfW;
+                        const bx = cx + bxOffset;
+                        const by = ly + Math.sin(b * 1.4 + r) * 5;
+
+                        // Determine light brightness & color based on selected mode
+                        let color = ornamentColors[(bulbIndex + r) % ornamentColors.length];
+                        let glowFactor = 1.0;
+
+                        if (state.lightsMode === 1) {
+                            // Twinkle mode
+                            glowFactor = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 4.2 + bulbIndex * 1.7));
+                        } else if (state.lightsMode === 2) {
+                            // Rainbow wave mode
+                            const hue = (t * 140 + bulbIndex * 28) % 360;
+                            color = `hsl(${hue}, 95%, 62%)`;
+                            glowFactor = 0.7 + 0.3 * Math.sin(t * 6 - r);
+                        }
+
+                        // Soft light halo
+                        ctx.save();
+                        ctx.globalAlpha = glowFactor * 0.55;
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 10, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        // Ornament bulb core
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 4.4, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Specular highlight
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                        ctx.beginPath();
+                        ctx.arc(bx - 1.3, by - 1.3, 1.3, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        bulbIndex++;
+                    }
+                }
+
+                // Glowing Golden Star Topper
+                const starX = cx;
+                const starY = foliageBottom - foliageHeight - 6;
+                const starPulse = 1 + Math.sin(t * 4) * 0.08;
+
+                // Star halo
+                const starGlow = ctx.createRadialGradient(starX, starY, 2, starX, starY, 36 * starPulse);
+                starGlow.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+                starGlow.addColorStop(0.45, 'rgba(250, 204, 21, 0.35)');
+                starGlow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = starGlow;
+                ctx.beginPath();
+                ctx.arc(starX, starY, 36 * starPulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                drawStarShape(starX, starY, 5, 16 * starPulse, 7 * starPulse, '#fde047', '#f59e0b');
+            }
+
+            /**
+             * Helper to draw a 5-pointed star
+             */
+            function drawStarShape(cx, cy, spikes, outerR, innerR, fill, stroke) {
+                let rot = (Math.PI / 2) * 3;
+                const step = Math.PI / spikes;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - outerR);
+                for (let i = 0; i < spikes; i++) {
+                    ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                    rot += step;
+                    ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+                    rot += step;
+                }
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                if (stroke) {
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                }
+            }
+
+            /**
+             * Draw Wrapped Gift Boxes with Ribbons & Bows under the tree
+             */
+            function drawGiftBoxes(treeX, baseY, scale) {
+                const gifts = [
+                    { dx: -68 * scale, dy: 6, w: 38 * scale, h: 30 * scale, box: '#e11d48', ribbon: '#fde047' },
+                    { dx: -24 * scale, dy: 10, w: 46 * scale, h: 34 * scale, box: '#2563eb', ribbon: '#f8fafc' },
+                    { dx: 30 * scale, dy: 8, w: 42 * scale, h: 32 * scale, box: '#059669', ribbon: '#fbbf24' },
+                    { dx: 68 * scale, dy: 12, w: 32 * scale, h: 25 * scale, box: '#9333ea', ribbon: '#fbcfe8' }
+                ];
+
+                for (const g of gifts) {
+                    const gx = treeX + g.dx - g.w / 2;
+                    const gy = baseY + g.dy - g.h;
+
+                    // Shadow
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+                    ctx.fillRect(gx + 3, gy + g.h - 2, g.w, 5);
+
+                    // Box body
+                    ctx.fillStyle = g.box;
+                    ctx.beginPath();
+                    ctx.roundRect(gx, gy, g.w, g.h, 4);
+                    ctx.fill();
+
+                    // Box lid overhang
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                    ctx.fillRect(gx - 2, gy, g.w + 4, 6);
+
+                    // Vertical & horizontal ribbons
+                    ctx.fillStyle = g.ribbon;
+                    const ribW = Math.max(4, g.w * 0.16);
+                    ctx.fillRect(gx + g.w / 2 - ribW / 2, gy, ribW, g.h);
+                    ctx.fillRect(gx, gy + g.h * 0.45, g.w, ribW * 0.85);
+
+                    // Ribbon bow loops
+                    ctx.strokeStyle = g.ribbon;
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.ellipse(gx + g.w / 2 - 5, gy - 3, 5, 3, -0.4, 0, Math.PI * 2);
+                    ctx.ellipse(gx + g.w / 2 + 5, gy - 3, 5, 3, 0.4, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+
+            /**
+             * Draw Cheerful Snowman with top hat, cozy scarf, carrot nose & waving arms
+             */
+            function drawSnowman(sx, baseY, scale, t) {
+                ctx.save();
+                ctx.translate(sx, baseY);
+                ctx.scale(scale, scale);
+
+                // Snow shadow
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 46, 11, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Helper for shaded snowballs
+                const drawSnowball = (x, y, r) => {
+                    const grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.15, x, y, r);
+                    grad.addColorStop(0, '#ffffff');
+                    grad.addColorStop(0.75, '#f1f5f9');
+                    grad.addColorStop(1, '#cbd5e1');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                };
+
+                // Bottom, Middle & Head snowballs
+                drawSnowball(0, -34, 38);
+                drawSnowball(0, -84, 28);
+                drawSnowball(0, -124, 21);
+
+                // Coal Buttons on torso
+                ctx.fillStyle = '#1e293b';
+                for (let b = 0; b < 3; b++) {
+                    ctx.beginPath();
+                    ctx.arc(0, -96 + b * 13, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Twig Arms (Right arm waves gently!)
+                ctx.strokeStyle = '#5c3317';
+                ctx.lineWidth = 3.5;
+                ctx.lineCap = 'round';
+
+                // Left arm
+                ctx.beginPath();
+                ctx.moveTo(-24, -88);
+                ctx.lineTo(-54, -104);
+                ctx.moveTo(-44, -99);
+                ctx.lineTo(-52, -112);
+                ctx.stroke();
+
+                // Right waving arm
+                ctx.save();
+                ctx.translate(24, -88);
+                ctx.rotate(Math.sin(t * 3.5) * 0.22 - 0.15);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(32, -18);
+                ctx.moveTo(22, -12);
+                ctx.lineTo(30, -25);
+                ctx.stroke();
+                ctx.restore();
+
+                // Cozy Red & Gold Striped Scarf
+                ctx.fillStyle = '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(-20, -108, 40, 10, 5);
+                ctx.fill();
+
+                // Scarf tail swaying in breeze
+                const sway = Math.sin(t * 2.8) * 4;
+                ctx.beginPath();
+                ctx.moveTo(8, -102);
+                ctx.quadraticCurveTo(16 + sway, -84, 12 + sway, -70);
+                ctx.lineTo(22 + sway, -70);
+                ctx.quadraticCurveTo(25 + sway, -84, 18, -102);
+                ctx.closePath();
+                ctx.fill();
+
+                // Gold stripes on scarf tail
+                ctx.fillStyle = '#fde047';
+                ctx.fillRect(12 + sway * 0.85, -76, 10, 3);
+
+                // Coal Eyes
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(-7, -129, 2.6, 0, Math.PI * 2);
+                ctx.arc(7, -129, 2.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Rosy Cheeks
+                ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+                ctx.beginPath();
+                ctx.arc(-11, -122, 4, 0, Math.PI * 2);
+                ctx.arc(11, -122, 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Carrot Nose
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.moveTo(0, -125);
+                ctx.lineTo(18, -121);
+                ctx.lineTo(0, -119);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cheerful Coal Smile
+                ctx.fillStyle = '#0f172a';
+                for (let m = -2; m <= 2; m++) {
+                    ctx.beginPath();
+                    ctx.arc(m * 4.2, -114 - Math.abs(m) * 1.1, 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Classic Top Hat with Red Ribbon & Holly Berry
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(-24, -144, 48, 5); // Brim
+                ctx.beginPath();
+                ctx.roundRect(-15, -172, 30, 29, 3); // Crown
+                ctx.fill();
+
+                // Hat band
+                ctx.fillStyle = '#dc2626';
+                ctx.fillRect(-15, -150, 30, 5);
+                // Holly berries on hat
+                ctx.fillStyle = '#22c55e';
+                ctx.beginPath();
+                ctx.ellipse(10, -148, 5, 2.5, -0.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(10, -148, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            /**
+             * Draw Friendly Standing Reindeer beside the Christmas Tree
+             */
+            function drawReindeer(rx, baseY, scale, t) {
+                ctx.save();
+                ctx.translate(rx, baseY);
+                ctx.scale(scale, scale);
+
+                // Ground shadow
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 38, 9, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Four slender legs & hooves
+                const legPositions = [-20, -10, 12, 22];
+                for (const lx of legPositions) {
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(lx - 3, -34, 6, 34);
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(lx - 3.5, -5, 7, 5);
+                }
+
+                // Cute fluffy tail
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.arc(28, -48, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Reindeer Body
+                const bodyGrad = ctx.createLinearGradient(0, -64, 0, -28);
+                bodyGrad.addColorStop(0, '#b45309');
+                bodyGrad.addColorStop(1, '#78350f');
+                ctx.fillStyle = bodyGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, -45, 29, 17, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Creamy belly patch
+                ctx.fillStyle = '#fde68a';
+                ctx.beginPath();
+                ctx.ellipse(0, -36, 18, 7, 0, 0, Math.PI);
+                ctx.fill();
+
+                // Festive Red Collar with Golden Jingle Bell
+                ctx.strokeStyle = '#dc2626';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(-24, -55);
+                ctx.lineTo(-14, -40);
+                ctx.stroke();
+
+                const bellSwing = Math.sin(t * 5) * 2;
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(-20 + bellSwing, -38, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Neck & Head (slight gentle nod)
+                ctx.save();
+                ctx.translate(-22, -56);
+                ctx.rotate(Math.sin(t * 2.2) * 0.06);
+
+                // Neck
+                ctx.fillStyle = '#92400e';
+                ctx.beginPath();
+                ctx.ellipse(-2, -10, 9, 16, -0.25, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Head
+                ctx.fillStyle = '#b45309';
+                ctx.beginPath();
+                ctx.ellipse(-8, -24, 15, 12, -0.15, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ears
+                ctx.fillStyle = '#78350f';
+                ctx.beginPath();
+                ctx.ellipse(4, -31, 7, 3.5, -0.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Branching Antlers
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 2.6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                // Left antler
+                ctx.moveTo(-4, -34);
+                ctx.lineTo(-8, -54);
+                ctx.moveTo(-6, -44);
+                ctx.lineTo(-15, -48);
+                ctx.moveTo(-7, -49);
+                ctx.lineTo(-1, -55);
+                // Right antler
+                ctx.moveTo(2, -33);
+                ctx.lineTo(6, -53);
+                ctx.moveTo(4, -43);
+                ctx.lineTo(12, -47);
+                ctx.stroke();
+
+                // Expressive Eye (blinks occasionally)
+                const isBlinking = Math.sin(t * 1.3) > 0.97;
+                ctx.fillStyle = '#0f172a';
+                if (isBlinking) {
+                    ctx.fillRect(-13, -27, 5, 1.5);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(-10, -26, 2.8, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(-11, -27, 1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Glowing Shiny Red Nose!
+                const nosePulse = 0.8 + 0.2 * Math.sin(t * 6);
+                const noseAura = ctx.createRadialGradient(-23, -22, 1, -23, -22, 14);
+                noseAura.addColorStop(0, `rgba(255, 60, 60, ${nosePulse})`);
+                noseAura.addColorStop(1, 'rgba(255, 60, 60, 0)');
+                ctx.fillStyle = noseAura;
+                ctx.beginPath();
+                ctx.arc(-23, -22, 14, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(-22, -22, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+                ctx.restore();
+            }
+
+            /**
+             * Draw falling snow & interactive magic sparkles
+             */
+            function drawParticles() {
+                // Falling snowflakes
+                for (const f of state.snowflakes) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Magic sparkles
+                for (const sp of state.sparkles) {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, sp.life);
+                    drawStarShape(sp.x, sp.y, 4, sp.size * 1.8, sp.size * 0.6, sp.color, null);
+                    ctx.restore();
+                }
+            }
+
+            // =========================================================================
+            // UPDATE & MAIN ANIMATION LOOP
+            // =========================================================================
+
+            let lastTimestamp = 0;
+
+            function update(dt) {
+                state.time += dt;
+
+                // Update Santa's Sleigh position
+                if (state.sleigh.active) {
+                    state.sleigh.x += state.sleigh.speed * dt;
+                    // Emit magic stardust trail behind the sleigh
+                    if (Math.random() < 0.65) {
+                        const bobY = Math.sin(state.time * 3.5) * 10;
+                        spawnSparkles(
+                            state.sleigh.x - 35,
+                            state.height * state.sleigh.yRatio + bobY + 8,
+                            1,
+                            14
+                        );
+                    }
+                    // Wrap sleigh smoothly after exiting right side
+                    if (state.sleigh.x > state.width + 260) {
+                        state.sleigh.x = -340;
+                    }
+                }
+
+                // Update falling snow
+                const wind = state.snowMode === 2 ? 65 : 14;
+                for (let i = 0; i < state.snowflakes.length; i++) {
+                    const f = state.snowflakes[i];
+                    f.y += f.speedY * dt;
+                    f.x += (wind + Math.sin(state.time * 1.5 + f.phase) * 18) * dt;
+
+                    if (f.y > state.height + 10) {
+                        state.snowflakes[i] = createSnowflake(false);
+                    }
+                    if (f.x > state.width + 10) f.x = -10;
+                    if (f.x < -10) f.x = state.width + 10;
+                }
+
+                // Update magic sparkles
+                for (let i = state.sparkles.length - 1; i >= 0; i--) {
+                    const sp = state.sparkles[i];
+                    sp.x += sp.vx * dt;
+                    sp.y += sp.vy * dt;
+                    sp.vy += 18 * dt; // subtle gravity
+                    sp.life -= sp.decay * dt;
+                    if (sp.life <= 0) {
+                        state.sparkles.splice(i, 1);
+                    }
+                }
+            }
+
+            function render() {
+                const { width: w, height: h, time: t } = state;
+
+                // Responsive anchor coordinates so everything fits harmoniously on mobile & desktop
+                const groundY = h * 0.85;
+                const treeX = w * 0.5;
+                const treeHeight = Math.min(h * 0.44, w * 0.56, 340);
+                const characterScale = Math.max(0.62, Math.min(1.12, Math.min(w / 920, h / 720)));
+
+                const snowmanX = Math.max(65, treeX - Math.min(w * 0.27, 230));
+                const reindeerX = Math.min(w - 65, treeX + Math.min(w * 0.27, 230));
+
+                // 1. Sky, Aurora, Stars & Moon
+                drawSkyAndMoon(t);
+
+                // 2. Santa's Sleigh & Flying Reindeer
+                drawSantaSleigh(t);
+
+                // 3. Snowy Hills & Background Pines
+                drawSnowLandscape();
+
+                // 4. Decorated Christmas Tree
+                drawChristmasTree(treeX, groundY, treeHeight, t);
+
+                // 5. Wrapped Gift Boxes under the tree
+                drawGiftBoxes(treeX, groundY, characterScale);
+
+                // 6. Cheerful Snowman on the left
+                drawSnowman(snowmanX, groundY + 6, characterScale, t);
+
+                // 7. Standing Reindeer on the right
+                drawReindeer(reindeerX, groundY + 6, characterScale, t);
+
+                // 8. Falling Snow & Magic Sparkles
+                drawParticles();
+            }
+
+            function animate(timestamp) {
+                if (!lastTimestamp) lastTimestamp = timestamp;
+                const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+                lastTimestamp = timestamp;
+
+                update(dt);
+                render();
+                requestAnimationFrame(animate);
+            }
+
+            // =========================================================================
+            // INTERACTIVE CONTROLS & EVENTS
+            // =========================================================================
+
+            btnSnow.addEventListener('click', () => {
+                state.snowMode = (state.snowMode + 1) % state.snowModes.length;
+                snowLabel.textContent = `Snow: ${state.snowModes[state.snowMode]}`;
+                syncSnowCount();
+            });
+
+            btnLights.addEventListener('click', () => {
+                state.lightsMode = (state.lightsMode + 1) % state.lightsModes.length;
+                lightsLabel.textContent = `Lights: ${state.lightsModes[state.lightsMode]}`;
+            });
+
+            btnSleigh.addEventListener('click', () => {
+                state.sleigh.active = true;
+                state.sleigh.x = -280;
+                state.sleigh.speed = 210; // Extra joyful burst across the sky
+                spawnSparkles(state.width * 0.5, state.height * 0.25, 22, 55);
+            });
+
+            // Click or tap anywhere on the canvas to burst festive sparkles
+            canvas.addEventListener('pointerdown', (e) => {
+                spawnSparkles(e.clientX, e.clientY, 18, 45);
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // Initialize & start loop
+            resizeCanvas();
+            requestAnimationFrame(animate);
+        });
+    </script>
+</body>
+
+</html>
